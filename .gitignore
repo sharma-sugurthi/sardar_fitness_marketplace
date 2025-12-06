@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+
+# env / virtualenv
+venv/
+env/
+ENV/
+.venv/
+.env
+*.env
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+/media
+/staticfiles
+instance/
+
+# VS Code, JetBrains
+.vscode/
+.idea/
+
+# node
+node_modules/
+
+# macOS
+.DS_Store
