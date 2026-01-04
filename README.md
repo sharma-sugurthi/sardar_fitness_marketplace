@@ -1,54 +1,77 @@
-# Puddle - Classified Marketplace Platform
+# Sardar - AI-Powered Fitness E-Commerce Platform 💪
 
-A Django-based peer-to-peer classified marketplace platform where users can list items for sale, browse products, and communicate directly with sellers.
+An intelligent fitness e-commerce platform where your personal AI shopping assistant, **Sardar**, guides you through your fitness journey by recommending the perfect equipment, supplements, and wearables tailored to your goals.
 
-## 📋 Features
+## 🎯 Project Vision
 
-- **User Authentication**: Sign up, login, and account management
-- **Item Management**: Create, edit, and delete product listings
-- **Categories**: Organize items by categories
-- **Image Support**: Upload product images with Pillow
-- **Direct Messaging**: In-app conversations between buyers and sellers
-- **User Dashboard**: Personal dashboard for managing listings
-- **Contact Form**: Get in touch functionality
+Sardar transforms the traditional online shopping experience into a personalized fitness consultation. Whether you're a beginner looking to start your fitness journey or an experienced athlete seeking specific equipment, Sardar analyzes your goals, fitness level, and preferences to curate the perfect product selections.
+
+## ✨ Key Features
+
+### Current (Tier 1 - Foundation)
+- **Specialized Fitness Catalog**: Curated products for serious fitness enthusiasts
+  - Dumbbells & Weights
+  - Resistance Bands & Cables
+  - Yoga Mats & Accessories
+  - Exercise Machines
+  - Supplements (Protein, Pre-Workout, Vitamins)
+  - Fitness Wearables (Trackers, BP Monitors, Smart Watches)
+- **Smart Shopping Cart**: Seamless cart management with session persistence
+- **Wishlist**: Save products for later
+- **Modern UI**: Clean, responsive design optimized for mobile and desktop
+- **Product Search & Filters**: Find exactly what you need quickly
+
+### Coming Soon
+- **Tier 2**: User authentication, profiles, and address management
+- **Tier 3**: Payment integration (Razorpay), order tracking, invoices
+- **Tier 4**: Admin dashboard, reviews & ratings, email notifications
+- **Tier 5**: Docker, Redis caching, Celery task queues, CI/CD pipeline
+- **Tier 6**: **Sardar AI Assistant** - The game changer!
+  - 3D animated shopping assistant
+  - Voice-enabled conversations (speak and listen)
+  - Personalized fitness questionnaire
+  - AI-powered product recommendations
+  - Guided shopping experience
+  - Fitness plan generation
+- **Tier 7**: Deployment, PWA, mobile optimization
 
 ## 🏗️ Project Structure
 
 ```
-puddle/
-├── core/                 # Core functionality (auth, landing page, contact)
-├── item/                 # Item/Product management system
-├── conversation/         # Direct messaging between users
-├── dashboard/            # User dashboard and profiles
-├── puddle/              # Main project settings and configuration
-├── media/               # User uploaded content (images)
-├── requirements.txt     # Python dependencies
+sardar/
+├── core/                 # Landing pages, base templates, authentication
+├── item/                 # Product catalog, cart, wishlist functionality
+├── conversation/         # Messaging system (for future customer support)
+├── dashboard/            # User profiles and dashboards
+├── sardar/              # Main project settings and configuration
+├── static/              # Static files (CSS, JS, images)
+├── media/               # User-uploaded content (product images)
 ├── manage.py            # Django management script
-├── db.sqlite3           # Local development database
-└── .gitignore           # Git ignore rules
+└── db.sqlite3           # Development database
 ```
 
 ## 🛠️ Tech Stack
 
-- **Backend**: Django 5.2.9
-- **Database**: SQLite (development), PostgreSQL (production recommended)
-- **Image Processing**: Pillow 12.0.0
-- **Python**: 3.10+
+### Current
+- **Backend**: Django 5.2.9 + Python 3.10+
+- **Frontend**: Django Templates + Tailwind CSS
+- **Database**: SQLite (development) → PostgreSQL (production in Tier 5)
+- **Styling**: Tailwind CSS for modern, responsive design
 
-## 📦 Dependencies
-
-```
-Django==5.2.9
-Pillow==12.0.0
-asgiref==3.11.0
-sqlparse==0.5.4
-python-dotenv==1.0.1
-```
+### Planned
+- **AI**: OpenRouter API (Llama 3.1 / Mistral) with LangChain
+- **Voice**: Web Speech API for TTS/STT
+- **3D Avatar**: Ready Player Me or custom 3D model
+- **Caching**: Redis
+- **Task Queue**: Celery
+- **Payments**: Razorpay (India-specific)
+- **Deployment**: Railway / Render (free tier)
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Python 3.10 or higher
+- Node.js 18+ (for Tailwind CSS)
 - pip (Python package manager)
 - Virtual environment (recommended)
 
@@ -56,8 +79,8 @@ python-dotenv==1.0.1
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/sharma-sugurthi/puddle.git
-   cd puddle
+   git clone https://github.com/sharma-sugurthi/puddle.git sardar
+   cd sardar
    ```
 
 2. **Create and activate virtual environment**
@@ -71,42 +94,57 @@ python-dotenv==1.0.1
    env\Scripts\activate
    ```
 
-3. **Install dependencies**
+3. **Install Python dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Set up environment variables**
+4. **Install Node.js dependencies (for Tailwind CSS)**
    ```bash
-   cp .env.example .env
-   # Edit .env and add your SECRET_KEY and other configuration
+   npm install
    ```
 
-5. **Run migrations**
+5. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your SECRET_KEY
+   ```
+
+6. **Run migrations**
    ```bash
    python manage.py migrate
    ```
 
-6. **Create a superuser (admin account)**
+7. **Create a superuser**
    ```bash
    python manage.py createsuperuser
    ```
 
-7. **Collect static files (production)**
+8. **Seed the database with fitness products**
    ```bash
-   python manage.py collectstatic
+   python manage.py seed_products
    ```
 
-8. **Run the development server**
+9. **Build Tailwind CSS**
    ```bash
-   python manage.py runserver
+   npm run build:css
+   ```
+   
+   For development with auto-rebuild:
+   ```bash
+   npm run watch:css
    ```
 
-   The application will be available at `http://localhost:8000`
+10. **Run the development server**
+    ```bash
+    python manage.py runserver
+    ```
+
+    The application will be available at `http://localhost:8000`
 
 ## 📝 Environment Variables
 
-Create a `.env` file in the project root (copy from `.env.example`):
+Create a `.env` file in the project root:
 
 ```env
 # Django Configuration
@@ -125,19 +163,24 @@ ENVIRONMENT=development
 
 ## 🗄️ Database Models
 
-### Item App
-- **Category**: Product categories
-- **Item**: Product listings with images, price, and seller information
+### Product Catalog
+- **Category**: Product categories with icons and descriptions
+- **Product**: Enhanced model with fitness-specific attributes
+  - Brand, SKU, stock quantity
+  - Weight, dimensions, material
+  - Size, color, flavor (for supplements)
+  - Discount percentage, featured flag
+- **ProductImage**: Multiple images per product
+- **ProductReview**: Customer reviews and ratings (Tier 4)
 
-### Conversation App
-- **Conversation**: Messaging thread between buyers and sellers
-- **ConversationMessage**: Individual messages in a conversation
+### Shopping
+- **Cart**: Shopping cart (user or session-based)
+- **CartItem**: Items in cart with quantities
+- **Wishlist**: Saved products for later
 
-### Core App
-- User authentication and landing pages
-
-### Dashboard App
-- User dashboard and profile management
+### Orders (Tier 3)
+- Order management with status tracking
+- Invoice generation
 
 ## 🔧 Common Commands
 
@@ -154,96 +197,43 @@ python manage.py migrate
 # Create superuser
 python manage.py createsuperuser
 
-# Run tests
-python manage.py test
+# Seed products
+python manage.py seed_products
+
+# Built Tailwind CSS (production)
+npm run build:css
+
+# Watch Tailwind CSS (development)
+npm run watch:css
 
 # Access admin panel
-# Visit http://localhost:8000/admin after creating superuser
+# Visit http://localhost:8000/admin
 ```
 
-## 📚 API Endpoints
+## 🎨 Design Philosophy
 
-### Core App
-- `/` - Home page
-- `/login/` - User login
-- `/signup/` - User registration
-- `/logout/` - User logout
-- `/contact/` - Contact form
+Sardar embodies strength, trust, and guidance - just like its namesake. The platform features:
 
-### Item App
-- `/items/` - Browse all items
-- `/items/<id>/` - Item detail view
-- `/items/new/` - Create new item
-- `/items/<id>/edit/` - Edit item
-- `/items/<id>/delete/` - Delete item
-
-### Conversation App
-- `/inbox/` - Message inbox
-- `/conversations/<id>/` - Conversation detail
-- `/conversations/new/<item_id>/` - Start new conversation
-
-### Dashboard
-- `/dashboard/` - User dashboard
-
-## 🔐 Security Notes
-
-⚠️ **Important**: Never commit the following to version control:
-- `.env` files with real credentials
-- Virtual environment directories (`env/`, `venv/`)
-- Local database (`db.sqlite3`)
-- `__pycache__/` directories
-- Sensitive configuration files
-
-These are already covered in `.gitignore`.
-
-### Production Checklist
-- [ ] Set `DEBUG=False` in `.env`
-- [ ] Generate a secure `SECRET_KEY`
-- [ ] Configure `ALLOWED_HOSTS` properly
-- [ ] Set up database (PostgreSQL recommended)
-- [ ] Configure email backend
-- [ ] Enable HTTPS/SSL
-- [ ] Set up static file serving (whitenoise or CDN)
-- [ ] Configure CSRF and security middleware
-- [ ] Set up error logging
-- [ ] Use environment-specific settings
-
-## 🐛 Troubleshooting
-
-### Module not found errors
-```bash
-pip install -r requirements.txt
-```
-
-### Database errors
-```bash
-python manage.py migrate
-```
-
-### Missing static files
-```bash
-python manage.py collectstatic --noinput
-```
-
-### Permission issues on Linux/Mac
-```bash
-chmod +x manage.py
-```
-
-## 📖 Django Admin
-
-Access the Django admin panel at `/admin/` with your superuser credentials to:
-- Manage users
-- Manage items and categories
-- Manage conversations
-- View messages
+- **Bold, energetic design**: Vibrant colors that motivate
+- **Clean, modern UI**: Distraction-free shopping experience
+- **Mobile-first approach**: Perfect on any device
+- **Fast performance**: Optimized for speed
+- **Accessibility**: Everyone can use Sardar
 
 ## 🤝 Contributing
 
-1. Create a feature branch: `git checkout -b feature/your-feature`
-2. Commit your changes: `git commit -m 'Add feature'`
-3. Push to the branch: `git push origin feature/your-feature`
-4. Submit a pull request
+This project is actively being developed as a portfolio piece to showcase industry-grade development practices. While it's not open for contributions yet, feel free to:
+
+1. ⭐ Star the repository
+2. 🐛 Report bugs via Issues
+3. 💡 Suggest features via Issues
+4. 📖 Follow the development journey
+
+## 📈 Development Roadmap
+
+Check out our [task.md](/.gemini/antigravity/brain/cb478e6f-d4fa-4a98-93bb-3cbf4ab01508/task.md) for the complete development roadmap across all 7 tiers.
+
+**Current Status**: 🏗️ Tier 1 - Building Foundation
 
 ## 📄 License
 
@@ -253,13 +243,13 @@ This project is open source and available under the MIT License.
 
 - **Sugurthi Manisharma** - [GitHub Profile](https://github.com/sharma-sugurthi)
 
-## 📞 Support
+## 💡 Inspiration
 
-For issues, questions, or suggestions, please:
-1. Check existing issues on GitHub
-2. Create a new issue with detailed information
-3. Submit a pull request with fixes
+Named after the "Iron Man of India" Sardar Vallabhbhai Patel, this platform embodies strength, guidance, and the spirit of helping others achieve their goals. Just as Sardar Patel united India, our Sardar AI assistant unites fitness enthusiasts with the perfect products for their journey.
 
 ---
 
-**Last Updated**: December 2025
+**Built with 💪 for fitness enthusiasts, by fitness enthusiasts**
+
+*Last Updated*: January 2026
+# sardar_fitness_marketplace
